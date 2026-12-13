@@ -1,32 +1,35 @@
-﻿# Week 14 – Auth0
+# Week 15 � API Testing with Playwright
 
-## Easy Exercise 1: Improve Profile Page
+## Setup
+- Installed Playwright using `npm init playwright@latest`.
+- Selected JavaScript.
+- Created the `tests` folder.
+- Configured the Toolshop API as the base URL.
+- Kept Chromium as the only browser project.
 
-### 1. Which fields were returned by the `/profile` endpoint?
+## Exercise 1: Explore the API
 
-The response contained these eight fields:
+### 1. What is the products endpoint URL, and what are three fields every product has?
 
-- `sid` – Session identifier.
-- `nickname` – User's nickname.
-- `name` – User's display name.
-- `picture` – URL of the user's profile picture.
-- `updated_at` – Date and time the profile was last updated.
-- `email` – User's email address.
-- `email_verified` – Indicates whether the email address has been verified.
-- `sub` – Unique identifier for the Auth0 user.
+URL: https://api.practicesoftwaretesting.com/products
 
-### 2. Were there any unexpected fields?
+Three product fields are:
+- `name`
+- `description`
+- `price`
 
-Yes. I expected basic profile information such as name, email and picture. The response also included `sid`, `updated_at`, `email_verified` and `sub`, which provide session, account-status and identification information.
+Other fields include `id`.
 
-### 3. What was different between Auth0 and Firebase Authentication?
+### 2. The website and API show the same products. Why?
 
-With Auth0, authentication was handled through an OpenID Connect login flow. The Express backend handled the authentication callback and maintained a session using cookies.
+The Toolshop website gets its product data from the API. The website sends requests to the API and displays the product information returned in the response.
 
-With Firebase Authentication, the frontend handled authentication using the Firebase SDK. The client obtained an ID token and sent it to the backend, where it could be verified.
+### 3. What does the Playwright report show, and how does it help?
 
-### 4. Which approach was easier or harder?
+The HTML report shows the test names, pass or fail status, execution time, and test file location. When a test fails, it provides error messages and debugging information to help identify the problem.
 
-Auth0 was relatively straightforward once the application domain, callback URLs, logout URLs and environment variables were configured correctly. However, configuring the authentication flow initially required careful attention to URLs and sessions.
+## Exercise 3: One product
 
-Firebase required more setup on the frontend and backend to manage ID tokens, but its SDK made client-side authentication convenient.
+### 1. Which status code did a nonexistent product return? Was it expected?
+
+The API returned HTTP 404 Not Found with the message "Requested item not found". This was expected because the requested product does not exist.

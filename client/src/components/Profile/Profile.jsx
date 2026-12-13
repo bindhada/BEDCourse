@@ -8,9 +8,10 @@ const Profile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await axios.get("http://localhost:3000/profile", {
-          withCredentials: true,
-        });
+        const response = await axios.get(
+          "http://localhost:3000/profile",
+          { withCredentials: true }
+        );
         setUser(response.data);
       } catch (error) {
         setUser(null);
@@ -18,20 +19,57 @@ const Profile = () => {
         setLoading(false);
       }
     };
+
     fetchProfile();
   }, []);
-  if (loading) return <p>Loading ...</p>;
+
+  if (loading) {
+    return (
+      <div>
+        <div style={{
+          width: 80,
+          height: 80,
+          borderRadius: "50%",
+          backgroundColor: "#ddd"
+        }} />
+        <div style={{
+          width: 180,
+          height: 20,
+          backgroundColor: "#ddd",
+          marginTop: 15
+        }} />
+        <div style={{
+          width: 220,
+          height: 15,
+          backgroundColor: "#eee",
+          marginTop: 10
+        }} />
+      </div>
+    );
+  }
+
   if (!user) return <p>Not logged in.</p>;
+
   return (
     <div>
-      <h2>Hello {user.given_name || user.name}</h2>
+      <h2>Hello {user.nickname || user.name}</h2>
+
+      <p>{user.email}</p>
+
       {user.picture && (
         <img
           src={user.picture}
-          alt={user.name}
-          style={{ width: 80, borderRadius: "50" }}
+          alt="Profile"
+          style={{
+            width: 80,
+            borderRadius: "50%"
+          }}
         />
       )}
+
+      <p>
+        <a href="http://localhost:3000/logout">Logout</a>
+      </p>
     </div>
   );
 };

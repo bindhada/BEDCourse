@@ -49,3 +49,27 @@ test("GET /products/does-not-exist returns 404", async ({ request }) => {
   expect(res.status()).toBe(404);
   expect(body.message).toBe("Requested item not found");
 });
+
+test("GET /products?page=2 returns the second page", async ({ request }) => {
+  const res = await request.get("/products?page=2");
+  const body = await res.json();
+
+  expect(res.status()).toBe(200);
+  expect(body.current_page).toBe(2);
+  expect(body.data).toBeInstanceOf(Array);
+  expect(body.data.length).toBeGreaterThan(0);
+});
+
+test("GET /products page 1 and page 2 contain different products", async ({ request }) => {
+  const page1Response = await request.get("/products?page=1");
+  const page2Response = await request.get("/products?page=2");
+
+  const page1 = await page1Response.json();
+  const page2 = await page2Response.json();
+
+  const page1Ids = page1.data.map(product => product.id);
+  const page2Ids = page2.data.map(product => product.id);
+
+  expect(page1Ids).not.toEqual(page2Ids);
+  expect(page1Ids.some(id => page2Ids.includes(id))).toBe(false);
+});

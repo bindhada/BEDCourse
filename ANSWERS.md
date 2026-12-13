@@ -39,3 +39,9 @@ The API returned HTTP 404 Not Found with the message "Requested item not found".
 ### 1. Why is it important to test the wrong password and the missing token too?
 
 These tests verify that the API rejects unauthorized requests. They help ensure that users cannot access protected information with incorrect credentials or without a valid authentication token. Testing only successful login would not verify these security protections.
+
+## Exercise 5: Pagination
+
+### 1. Why does the API split a long product list into pages?
+
+Pagination limits the number of products returned in one response. This reduces response size, saves bandwidth, improves performance, and makes large product lists easier to navigate.
